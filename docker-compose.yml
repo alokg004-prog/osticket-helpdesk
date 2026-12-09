@@ -1,0 +1,35 @@
+services:
+  db:
+    image: mariadb:10.6
+    container_name: osticket-db
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: StrongRootPassword123
+      MYSQL_DATABASE: osticket
+      MYSQL_USER: osticket
+      MYSQL_PASSWORD: StrongTicketPassword123
+    volumes:
+      - db_data:/var/lib/mysql
+
+  osticket:
+    image: devinsolutions/osticket:latest
+    container_name: osticket-app
+    restart: unless-stopped
+    depends_on:
+      - db
+    ports:
+      - "8086:80"
+    environment:
+      MYSQL_HOST: db
+      MYSQL_DATABASE: osticket
+      MYSQL_USER: osticket
+      MYSQL_PASSWORD: StrongTicketPassword123
+      ADMIN_FIRSTNAME: Admin
+      ADMIN_LASTNAME: User
+      ADMIN_EMAIL: admin@example.com
+      ADMIN_USERNAME: ostadmin
+      ADMIN_PASSWORD: AdminPassword123
+      INSTALL_SECRET: MySecretKey123
+
+volumes:
+  db_data:
